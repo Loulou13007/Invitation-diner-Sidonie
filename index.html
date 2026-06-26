@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="fr"> <head> <meta charset="UTF-8"> <title>Invitation secrète 💌</title>
+
+<style> body { font-family: Arial; text-align: center; background: #fff0f5; padding: 50px; } .page { display: none; } .active { display: block; } button { padding: 15px 25px; margin: 10px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; } .yes { background: #ff4d6d; color: white; } .no { background: #ccc; position: absolute; } </style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page active"> <h1>💌 Invitation officielle 💌</h1> <p>Tu es invitée à un dîner en amoureux avec moi 😏</p> <button class="yes" onclick="nextPage(2)">OUI 💖</button> <button class="no" onmouseover="moveButton(this)">NON 😈</button> </div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page"> <h1>🍽️ Choix du restaurant</h1> <button class="yes" onclick="nextPage(3)">L'Entrecôte 😍</button> <button class="yes" onclick="nextPage(3)">Le resto de tes rêves ✨</button> </div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page"> <h1>📅 Choisis une date</h1> <button onclick="nextPage(4)">Dimanche</button> <button onclick="nextPage(4)">Lundi</button> <button onclick="nextPage(4)">Mardi</button> <button onclick="nextPage(4)">Mercredi</button> <button onclick="nextPage(4)">Jeudi</button> </div>
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="page"> <h1>🌙 Dernière question...</h1> <p>Tu veux passer la nuit avec moi après ? 😏</p> <button class="yes" onclick="finalPage()">OUI 💘</button> <button class="no" onmouseover="moveButton(this)">NON 😈</button> </div>
+
+<!-- PAGE 5 -->
+
+<div id="page5" class="page"> <h1>❤️ Réservation confirmée ❤️</h1> <p>Mission accomplie 😏</p> </div>
+
+<script> function nextPage(page) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById('page' + page).classList.add('active'); } function moveButton(btn) { const x = Math.random() * (window.innerWidth - 100); const y = Math.random() * (window.innerHeight - 100); btn.style.left = x + 'px'; btn.style.top = y + 'px'; } function finalPage() { nextPage(5); const subject = encodeURIComponent("Elle a dit OUI 😏"); const body = encodeURIComponent( "🎉 MISSION ACCOMPLIE\n\n" + "Elle a accepté l’invitation au dîner interactif.\n\n" + "💌 Statut : OUI\n" + "😏 Prépare-toi pour la suite\n\n" + "— système automatique" ); window.location.href = "mailto:louis.rebufat@gmail.com?subject=" + subject + "&body=" + body; } </script>
+
+</body> </html>
